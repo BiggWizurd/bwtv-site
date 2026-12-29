@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BiggWizurd TV</title>
+<meta name="claude:search" content="Landing page for BiggWizurd TV (BWTV), a sim racing and gaming YouTube channel. Visitors find the latest videos, the race schedule, RaceWerks league results, rules and joining steps, a shop for funny race commercials, and links to every social account. Black, magenta and yellow with race photos.">
+<meta name="description" content="Live iRacing league races, game nights and car painting how-tos. Watch, see the race schedule and results, join the RaceWerks league, and follow BWTV.">
+<link rel="canonical" href="https://biggwizurd.com/">
+<meta property="og:title" content="BiggWizurd TV">
+<meta property="og:description" content="Live iRacing league races, game nights and car painting how-tos.">
+<meta property="og:image" content="https://biggwizurd.com/img/share.jpg">
+<meta property="og:url" content="https://biggwizurd.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,800;1,900&display=swap">
+<style>
+:root{--k:#0b0a10;--m:#D400D0;--y:#F8C95E;--o:#FF6A13}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;scroll-behavior:smooth}
+body{margin:0;background:var(--k);color:#fff;color-scheme:dark;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px #000}
+h1,h2{font-weight:900;font-style:italic;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,3.2vw,42px)}h2{font-size:clamp(30px,4vw,42px)}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:12px 0;max-width:62ch}
+section,.in{padding-inline:max(18px,calc((100% - 1200px)/2))}
+section{padding-block:clamp(40px,6vw,76px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:12px;background:var(--m);color:#fff;font-weight:800;text-decoration:none}
+.btn svg{width:22px;height:22px;fill:currentColor}
+.btn:hover{background:#fff;color:#000}
+.btn.k{background:#000;color:#fff}.btn.k:hover{background:#fff;color:#000}
+.btn.g{background:none;box-shadow:inset 0 0 0 2px #fff}.btn.g:hover{background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+
+header{position:sticky;top:0;z-index:5;background:#000}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:8px}
+.logo{display:inline-block;border:3px solid #fff;border-radius:11px;padding:2px 12px;font-weight:800;font-size:25px;line-height:1.35;letter-spacing:.04em;text-decoration:none;background:#000}
+.logo i{font-style:normal;color:var(--y)}.logo i+i{color:var(--m)}
+.top nav{display:flex;gap:4px}
+.top nav a{padding:11px 12px;text-decoration:none;font-weight:600;border-radius:8px}
+.top nav a:hover{background:#2a2733}
+.tabs{background:#23202c;display:flex;align-items:stretch;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs span{padding:12px 10px 12px 0;color:var(--y);font-weight:800;flex:none}
+.tabs a{flex:none;padding:12px 16px;text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+.tabs a:hover{background:#383345;border-color:var(--y)}
+
+.hero{position:relative;isolation:isolate;min-height:min(calc(33.75vw + 265px),900px);display:flex;align-items:flex-end;padding-block:120px 30px}
+.hero img{position:absolute;inset:0;width:100%;height:auto;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0b0a1000 calc(100% - 330px),#0b0a10cc calc(100% - 230px),#0b0a10 calc(100% - 165px))}
+.hero>div{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:end;width:100%}
+.hero p{font-size:18px}
+.next{background:var(--y);color:#000;border-radius:16px;padding:20px 22px}
+.next b{display:block;font:italic 900 26px/1.1 Inter,sans-serif;margin:4px 0}
+.next a{margin-top:14px}
+
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}
+.vids a{text-decoration:none;font-weight:600;line-height:1.35}
+.vids img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:10px;background:#23202c}
+.vids a:hover img{outline:3px solid var(--m)}
+.vids small{display:block;color:#b9b5c6;font-weight:400;font-size:14px;margin-top:2px}
+.short,.shortlink{display:none}
+
+.nights{background:var(--y);color:#000;padding-bottom:0}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:end}
+.races{list-style:none;padding:0;margin:22px 0 clamp(36px,5vw,64px);border-top:2px solid #000}
+.races li{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:2px solid #000}
+.races time{font:italic 900 21px/1.1 Inter,sans-serif}.races time small{display:block;font:600 14px Inter,sans-serif}
+.races b{display:block;font-size:18px;line-height:1.25}
+.races a{background:#000;color:#fff;border-radius:10px;padding:10px 14px;font-weight:600;text-decoration:none}
+.races a:hover{background:var(--m)}
+.booth{display:grid;grid-template-columns:1fr 1fr}
+.booth p{grid-column:1/-1;margin:0 0 18px}
+.booth img{width:100%}
+
+.rw{background:#15181c;border-top:8px solid var(--o)}
+.rwh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.rwh img{width:clamp(150px,22vw,270px)}
+.steps{list-style:none;counter-reset:s;padding:0;margin:34px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.steps li{counter-increment:s;border-top:4px solid var(--o);padding-top:14px}
+.steps h3::before{content:counter(s) ". ";color:var(--o)}
+.steps p{margin:0}
+.rules{background:#fff;color:#15181c;border-radius:16px;padding:clamp(20px,3vw,36px)}
+.rules>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.rules h4{font-size:18px;margin:18px 0 6px}
+.rules ol{margin:0;padding-left:26px}.rules li{margin:7px 0}
+.rules .btn{background:var(--o);color:#15181c}.rules .btn:hover{background:#15181c;color:#fff}
+
+.shop{background:#a800a5}
+.shop .cols,.paint .cols{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center}
+.shop img{border-radius:16px}
+.price{display:flex;flex-wrap:wrap;gap:10px 34px;margin:18px 0 0;padding:0;list-style:none}
+.price b{display:block;font:italic 900 40px/1 Inter,sans-serif;color:var(--y)}
+.paint{background:#fff;color:#0b0a10}
+.paint ul{list-style:none;padding:0;margin:0;border-top:2px solid}
+.paint li a{display:block;padding:16px 0;border-bottom:2px solid;text-decoration:none;font-weight:800;font-size:19px;line-height:1.3}
+.paint li small{display:block;font-size:15px;font-weight:400;margin-top:4px}
+.paint li a:hover{color:#a800a5}
+
+.ask{background:#1a1722}.ask .cols{align-items:start}
+.ask form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ask .full{grid-column:1/-1;margin:0}
+.ask label{font-weight:800}
+.ask input,.ask textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;min-height:48px;border:2px solid #8a8499;border-radius:10px;background:#0b0a10;color:#fff;font:inherit;font-weight:400;resize:vertical}
+.ask input:focus,.ask textarea:focus{outline:3px solid var(--y);outline-offset:1px}
+.ask .hp{display:none}
+.send{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}.send p{margin:0;font-size:15px;color:#cfcbdc}
+.send .btn{border:0;font:inherit;font-weight:800;cursor:pointer}.send .btn:disabled{opacity:.6;cursor:default}
+#askr:empty{display:none}#askr{font-weight:800;color:var(--y)}
+
+.soc{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.soc a{display:flex;gap:16px;align-items:center;background:#23202c;border-radius:14px;padding:18px;text-decoration:none;height:100%;overflow-wrap:anywhere}
+.soc a:hover{background:var(--m)}
+.soc svg{width:34px;height:34px;flex:none;fill:var(--y)}.soc a:hover svg{fill:#fff}
+.soc b{display:block;font-size:18px}.soc small{display:block;font-size:14px;color:#cfcbdc}
+footer{background:#000;padding-block:26px;color:#b9b5c6;font-size:14px}
+footer p{margin:4px 0}
+
+@media(max-width:760px){
+.top nav{display:none}
+.hero{min-height:0;padding-block:62vw 30px}
+.hero::before{background:linear-gradient(#0b0a1000 52vw,#0b0a10 69vw)}
+.hero>div,.cols,.shop .cols,.paint .cols,.steps,.rwh,.ask form{grid-template-columns:minmax(0,1fr)}
+.rules>div{grid-template-columns:minmax(0,1fr)}
+.wide,.btn.wide{display:none}.btn.shortlink{display:inline-flex}
+.short{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(62vw,250px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:18px;margin-inline:-18px;padding:4px 18px 10px;gap:14px}
+.short a{scroll-snap-align:start}
+.short img{aspect-ratio:9/16}
+.races{margin-bottom:10px}
+.tabs{gap:0}.tabs a{padding-inline:11px;font-size:15px}.tabs span{font-size:15px}
+.races li{grid-template-columns:78px minmax(0,1fr) auto;gap:10px}
+.soc{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:761px) and (max-width:1000px){.soc{grid-template-columns:repeat(2,minmax(0,1fr))}.top nav a{padding-inline:8px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="top in"><a class="logo" href="#top" aria-label="BWTV, top of page"><i>B</i><i>W</i>TV</a>
+<nav aria-label="On this page"><a href="#watch">Watch</a><a href="#races">Race nights</a><a href="#racewerks">Join RaceWerks</a><a href="#shop">Shop</a><a href="#follow">Follow</a><a href="#ask">Ask</a></nav></div>
+<nav class="tabs in" aria-label="Race results"><span>Results</span><a href="https://results.biggwizurd.com/sfl-season-3/">Open Wheel</a><a href="https://results.biggwizurd.com/british-invasion-2027/">Piston Cup</a><a href="https://results.biggwizurd.com/champions/">Champions</a><a href="https://results.biggwizurd.com/">All results</a></nav>
+</header>
+
+<main id="top">
+<section class="hero"><picture><source media="(max-width:760px)" srcset="img/hero-phone.jpg"><img src="img/hero.jpg" alt="Ten open wheel cars racing together through the first corners at Motegi in iRacing"></picture>
+<div><div><h1>Live iRacing, game nights and hundreds of races on demand</h1>
+<p>Hey, I'm Ron, aka Bigg Wizurd. It's raw, real and unscripted, and you hear the Discord chat as it happens. Pull up a seat!</p>
+<div class="row"><a class="btn" href="https://www.youtube.com/@BiggWizurdTV?sub_confirmation=1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>Subscribe on YouTube</a></div></div>
+<div class="next" id="next"></div></div></section>
+
+<section id="watch"><h2>Latest videos</h2>
+<div class="vids wide" id="wide"></div><div class="vids short" id="short"></div>
+<div class="row"><a class="btn g wide" href="https://www.youtube.com/@BiggWizurdTV/videos">All videos</a><a class="btn g wide" href="https://www.youtube.com/@BiggWizurdTV/streams">All race streams</a><a class="btn g shortlink" href="https://www.youtube.com/@BiggWizurdTV/shorts">More Shorts</a></div></section>
+
+<section class="nights" id="races"><div class="cols"><div><h2>Race nights</h2>
+<p>RaceWerks races stream live on BWTV. Every one stays up as a replay.</p><ul class="races" id="list"></ul></div>
+<div class="booth"><p><b>In the booth: Merlin and Arthur.</b> Our AI announcers call the passes, the battles and the bad decisions.</p><img src="img/merlin.webp" alt="Merlin, an AI announcer in a navy race suit and headset"><img src="img/arthur.webp" alt="Arthur, an AI announcer in a red race suit and headset"></div></div></section>
+
+<section class="rw" id="racewerks"><div class="rwh"><img src="img/rw-wing-logo.png" alt="RaceWerks Sim Racing League"><div><h2>Race with RaceWerks</h2>
+<p>RaceWerks is the iRacing league you see on BWTV: Piston Cup on Saturdays and Open Wheel on Thursdays. We're recruiting, so come race with us.</p></div></div>
+<ol class="steps"><li><h3>Get iRacing</h3><p>You need an active <a href="https://www.iracing.com/">iRacing membership</a>, plus the car and tracks for the series you want to run.</p></li>
+<li><h3>Apply to the league</h3><p>In iRacing, go to Leagues, then Find a League. Search for <b>RaceWerks</b> (league ID <b>10330</b>) and apply to join.</p></li>
+<li><h3>Join our Discord</h3><p>Race chat and the banter before and after races happen there.</p><div id="dc"></div></li></ol>
+<div class="rules"><h2>League rules</h2><div>
+<div><h4>Respect</h4><ol><li>Have fun and respect other drivers. If you make it miserable for others, you'll be asked to leave.</li><li>Revenge or intentional wrecking means immediate removal from the league and Discord.</li><li>No bullying, slurs or personal attacks, on Discord or in race chat.</li><li>Don't argue about incidents on race night or in public channels. Send them to the admins.</li></ol>
+</div><div><h4>On track</h4><ol start="5"><li>Rubbing is racing. If you cause avoidable contact that costs someone control or a position, apologize and give the spot back.</li><li>If you can't give it back without costing them more time, take a drive-through under green. A pit stop doesn't count.</li><li>The passing driver is responsible for a clean pass. The defending driver gets one move, and none in the braking zone.</li><li>After going off, rejoin only when it's clear. Cars on track have the right of way.</li><li>If you're being lapped, hold a predictable line and let the leader by at the first safe chance.</li><li>In qualifying, stay out of the way of anyone on a flying lap.</li></ol></div></div>
+<p><b>A friendly request:</b> We prefer that everyone use a headset while racing and adjust their mic sensitivity to cut down on background noise.</p>
+<p>Each series posts its own schedule, points, setups and incident limits.</p>
+<a class="btn" href="racewerks-league-rules.pdf">Rules as a PDF</a></div></section>
+
+<section class="shop" id="shop"><div class="cols"><div><h2>Funny fake commercials for your race stream</h2>
+<p>Three ready-to-play fake sponsor ads: Blame It On Net Code, Big Boy Rubber Underpants and First Turn Insurance. Widescreen 16:9 (1920x1080), with sound and no watermark. Drop them into OBS and go.</p>
+<ul class="price"><li><b>$5</b>All three</li><li><b>$10</b>All three with your logo added</li></ul>
+<div class="row"><a class="btn k" href="https://ko-fi.com/s/350f19094a">Get them on Ko-fi</a><a class="btn g" href="https://www.youtube.com/watch?v=JhVUwrexHXg">Watch one first</a></div></div>
+<a href="https://ko-fi.com/s/350f19094a"><img src="img/commercials.jpg" loading="lazy" alt="3 funny fake race commercials: Blame It On Net Code, Big Boy Rubber Underpants and First Turn Insurance"></a></div></section>
+
+<section class="paint"><div class="cols"><div><h2>Paint Like a Wizurd</h2><p>Learn to paint your own iRacing cars, from the built-in Paint Shop up to custom liveries in GIMP, which is free.</p></div>
+<ul><li><a href="https://www.youtube.com/watch?v=zGhXboVCSMo">Episode 1: Paint any car in the iRacing Paint Shop<small>9 minutes, with tips and tricks</small></a></li>
+<li><a href="https://www.youtube.com/watch?v=W0Rt5utSw_Q">Episode 2: Set up GIMP and Trading Paints<small>22 minutes, from download to your first car on track</small></a></li></ul></div></section>
+
+<section id="follow"><h2>Follow BWTV</h2><ul class="soc"><li><a href="https://www.youtube.com/@BiggWizurdTV?sub_confirmation=1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span><b>YouTube</b>@BiggWizurdTV<small>Live races and every replay</small></span></a></li><li><a href="https://www.facebook.com/BiggWizurd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span><b>Facebook</b>Bigg Wizurd TV<small>Results cards and Reels</small></span></a></li><li><a href="https://www.instagram.com/biggwizurdtv/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span><b>Instagram</b>@biggwizurdtv<small>Race clips</small></span></a></li><li><a href="https://www.tiktok.com/@biggwizurdtv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span><b>TikTok</b>@biggwizurdtv<small>Race clips</small></span></a></li><li><a href="https://www.reddit.com/user/BiggWizurd_TV/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg><span><b>Reddit</b>u/BiggWizurd_TV<small>Say hi</small></span></a></li><li><a href="https://ko-fi.com/biggwizurdtv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"/></svg><span><b>Ko-fi</b>biggwizurdtv<small>The shop</small></span></a></li></ul></section>
+
+<section class="ask" id="ask"><div class="cols"><div><h2>Ask me anything</h2>
+<p>Questions about a race, joining RaceWerks, the commercials, painting cars or anything else on BWTV. It comes straight to me, and I'll answer you by email.</p></div>
+<form id="askf"><label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+<label>Your email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+<label class="full">Your question<textarea name="message" rows="5" maxlength="3000" required></textarea></label>
+<input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="full send"><button class="btn">Send it to Ron</button><p>Your email is only used to answer you.</p></div>
+<p class="full" id="askr" role="status"></p></form></div></section>
+</main>
+<footer class="in"><p>BiggWizurd TV. <a href="#ask">Ask me a question</a></p><p>Not affiliated with iRacing. The commercials are jokes, and the sponsors don't exist.</p></footer>
+
+<script>
+{
+// RaceWerks Discord invite, set to never expire (Ron, 12/28/2026). Empty = "Invite link coming soon".
+const DISCORD = "https://discord.gg/Jae48VvQvN";
+
+// Question box: web3forms.com emails each question to Ron, and his Reply goes to the person who asked.
+// The key only says which inbox to use. It is made to be public, and his address is not in this page.
+const ASK_KEY = "292ff85a-b055-4ac9-aa34-df8483567628";
+{
+  const f = document.getElementById("askf"), out = document.getElementById("askr"), b = f.querySelector("button");
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (f.botcheck.checked) return;
+    if (!ASK_KEY) { out.textContent = "This is a preview, so nothing was sent. The box gets switched on when the page goes live."; return; }
+    b.disabled = true; out.textContent = "Sending...";
+    let ok = false;
+    try {
+      const v = Object.fromEntries(new FormData(f));
+      const r = await fetch("https://api.web3forms.com/submit", {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"},
+        body: JSON.stringify({...v, access_key: ASK_KEY, subject: "BWTV question from " + v.name, from_name: "biggwizurd.com"})});
+      ok = r.ok && (await r.json()).success;
+    } catch {}
+    b.disabled = false;
+    if (ok) f.reset();
+    out.textContent = ok ? "Got it! I'll answer you by email." : "That didn't go through. Please try again, or comment on any BWTV video.";
+  });
+}
+
+// Races that are not on the results site. The rest come from results.biggwizurd.com by themselves.
+const EXTRA = [
+  {d:"2027-01-02", s:"Piston Cup", t:"Miami", n:"Fall 26 finale", h:"8 PM ET / 6 PM MT", y:"2_ma01iqCFs"},
+  {d:"2027-01-09", s:"Fun race", t:"Portimão", n:"Any GTP car", h:"8 PM ET / 6 PM MT", y:"PpJ7UlK6Vdw"},
+  {d:"2027-01-16", s:"Fun race", t:"Nordschleife", n:"GT3, Porsche Cup, Ferrari 296", h:"8 PM ET / 6 PM MT", y:"qgoG2IImosw"},
+];
+const SEASONS = ["sfl-season-3", "british-invasion-2027"];
+// Copy of the next rounds, shown if the results site can't be reached.
+const ow = (d,r,t,y) => ({d, s:"Open Wheel", t, n:"Round "+r, h:"8:30 PM ET / 6:30 PM MT", y});
+const pc = (d,r,t,y) => ({d, s:"Piston Cup", t, n:"Round "+r, h:"8 PM ET / 6 PM MT", y});
+const BACKUP = [ow("2026-12-30",10,"Nürburgring","ssfK2Buiy_g"), ow("2027-01-07",11,"Mugello","VzRRx_yzTu0"), ow("2027-01-14",12,"Road Atlanta","zbki0vKeJ4w"), ow("2027-01-21",13,"Okayama","T37X-Hssb10"), ow("2027-01-28",14,"St. Petersburg","aGtu2z7uPJg"), ow("2027-02-04",15,"Silverstone"), ow("2027-02-11",16,"Barcelona"),
+  pc("2027-01-30",1,"Laguna Seca","eFRAON0YVFg"), pc("2027-02-06",2,"Summit Point","WOYpXgVXZhk"), pc("2027-02-13",3,"Road Atlanta","fg2vrc06ozQ"), pc("2027-02-20",4,"VIR","LYa0IKzXwP4")];
+// Newest videos when this page was made. videos.json from the stats job replaces them.
+const VIDEOS = {
+  wide: [{id:"W0Rt5utSw_Q", title:"How to Set Up GIMP and Trading Paints for iRacing | Paint Like a Wizurd Ep. 2", published:"2026-12-27T19:00:17Z"},
+         {id:"n-ezHcTm3Ic", title:"RaceWerks Piston Cup Fall 26 at Lime Rock", published:"2026-12-27T18:25:11Z"},
+         {id:"zGhXboVCSMo", title:"How to Paint Any Car in iRacing's Paint Shop, with Tips and Tricks | Paint Like a Wizurd Ep. 1", published:"2026-12-25T20:00:17Z"}],
+  short: [{id:"3flPfzdBaBg", title:"Jeffrey Makes P2 Look Easy on Mooney | iRacing", published:"2026-12-27T23:30:34Z"},
+          {id:"oTHHaYqn3wc", title:"TJ Picks Off Ron, Then Mooney | iRacing Miami", published:"2026-12-26T23:00:14Z"},
+          {id:"386zzdM6vAo", title:"Sponsor Logo Disappeared in iRacing? Quick Fix", published:"2026-12-26T12:00:12Z"}],
+};
+const SAVED = new Set([...VIDEOS.wide, ...VIDEOS.short].map(v => v.id));   // these have a picture in img/
+
+const $ = id => document.getElementById(id);
+const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const watch = y => "https://www.youtube.com/watch?v=" + encodeURIComponent(y);
+const day = (d, o) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", {timeZone:"UTC", ...o});
+
+function showRaces(races) {
+  const today = new Date().toLocaleDateString("en-CA", {timeZone:"America/Denver"});
+  const next = races.filter(r => r.d >= today).sort((a, b) => a.d < b.d ? -1 : 1).slice(0, 6);
+  $("next").hidden = !next.length;
+  if (!next.length) { $("list").replaceChildren(el("li", {}, "The next season's schedule is on its way.")); return; }
+  const r = next[0];
+  $("next").replaceChildren(
+    r.d === today ? "Tonight" : "Next race: " + day(r.d, {weekday:"long", month:"long", day:"numeric"}),
+    el("b", {}, r.s + " at " + r.t), r.h, el("br"),
+    el("a", {className:"btn k", href: r.y ? watch(r.y) : "https://www.youtube.com/@BiggWizurdTV/streams"}, r.d === today ? "Watch live" : "Set a reminder"));
+  $("list").replaceChildren(...next.map(r => el("li", {},
+    el("time", {dateTime:r.d}, day(r.d, {month:"short", day:"numeric"}), el("small", {}, day(r.d, {weekday:"long"}))),
+    el("div", {}, el("b", {}, r.s + " at " + r.t), r.n, el("br"), r.h),
+    r.y ? el("a", {href:watch(r.y), ariaLabel:"Stream page for " + r.s + " at " + r.t}, "Stream") : "")));
+}
+function showVideos(v) {
+  const card = (x, short) => el("a", {href: short ? "https://www.youtube.com/shorts/" + encodeURIComponent(x.id) : watch(x.id)},
+    el("img", {alt:"", loading:"lazy", src: SAVED.has(x.id) ? "img/yt-" + x.id + ".jpg" : "https://i.ytimg.com/vi/" + encodeURIComponent(x.id) + "/hq720.jpg"}),
+    x.title.replace(/\s*#\w+/g, ""), el("small", {}, new Date(x.published).toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"})));
+  $("wide").replaceChildren(...v.wide.slice(0, 3).map(x => card(x, false)));
+  $("short").replaceChildren(...v.short.slice(0, 3).map(x => card(x, true)));
+}
+showRaces([...EXTRA, ...BACKUP]);
+showVideos(VIDEOS);
+$("dc").append(DISCORD ? el("a", {className:"btn", href:DISCORD, style:"margin-top:14px"}, "Join the Discord") : el("p", {}, el("b", {}, "Invite link coming soon.")));
+
+const load = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(r.status));
+Promise.all(SEASONS.map(s => load("https://results.biggwizurd.com/seasons/" + s + "/season.json")))
+  .then(all => showRaces([...EXTRA, ...all.flatMap(c => c.rounds.map(r => ({d:r.date, s:c.series, t:r.track, n:"Round " + r.round, h:c.stream_time, y:r.youtube})))]))
+  .catch(() => {});   // keep the copy above
+load("https://analytics.biggwizurd.com/videos.json")
+  .then(v => { if (v.wide?.length && v.short?.length) showVideos(v); })
+  .catch(() => {});
+}
+</script>
+</body>
+</html>
