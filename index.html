@@ -226,14 +226,14 @@ const ASK_KEY = "292ff85a-b055-4ac9-aa34-df8483567628";
 
 // Races that are not on the results site. The rest come from results.biggwizurd.com by themselves.
 const EXTRA = [
-  {d:"2027-01-02", s:"Piston Cup", t:"Miami", n:"Fall 26 finale", h:"8 PM ET / 6 PM MT", y:"2_ma01iqCFs"},
-  {d:"2027-01-09", s:"Fun race", t:"Portimão", n:"Any GTP car", h:"8 PM ET / 6 PM MT", y:"PpJ7UlK6Vdw"},
-  {d:"2027-01-16", s:"Fun race", t:"Nordschleife", n:"GT3, Porsche Cup, Ferrari 296", h:"8 PM ET / 6 PM MT", y:"qgoG2IImosw"},
+  {d:"2027-01-02", s:"Piston Cup", t:"Miami", n:"Fall 26 finale", h:"8:15 PM ET / 6:15 PM MT", y:"2_ma01iqCFs"},
+  {d:"2027-01-09", s:"Fun race", t:"Portimão", n:"Any GTP car", h:"8:15 PM ET / 6:15 PM MT", y:"PpJ7UlK6Vdw"},
+  {d:"2027-01-16", s:"Fun race", t:"Nordschleife", n:"GT3, Porsche Cup, Ferrari 296", h:"8:15 PM ET / 6:15 PM MT", y:"qgoG2IImosw"},
 ];
 const SEASONS = ["sfl-season-3", "british-invasion-2027"];
 // Copy of the next rounds, shown if the results site can't be reached.
 const ow = (d,r,t,y) => ({d, s:"Open Wheel", t, n:"Round "+r, h:"8:30 PM ET / 6:30 PM MT", y});
-const pc = (d,r,t,y) => ({d, s:"Piston Cup", t, n:"Round "+r, h:"8 PM ET / 6 PM MT", y});
+const pc = (d,r,t,y) => ({d, s:"Piston Cup", t, n:"Round "+r, h:"8:15 PM ET / 6:15 PM MT", y});
 const BACKUP = [ow("2026-12-30",10,"Nürburgring","ssfK2Buiy_g"), ow("2027-01-07",11,"Mugello","VzRRx_yzTu0"), ow("2027-01-14",12,"Road Atlanta","zbki0vKeJ4w"), ow("2027-01-21",13,"Okayama","T37X-Hssb10"), ow("2027-01-28",14,"St. Petersburg","aGtu2z7uPJg"), ow("2027-02-04",15,"Silverstone"), ow("2027-02-11",16,"Barcelona"),
   pc("2027-01-30",1,"Laguna Seca","eFRAON0YVFg"), pc("2027-02-06",2,"Summit Point","WOYpXgVXZhk"), pc("2027-02-13",3,"Road Atlanta","fg2vrc06ozQ"), pc("2027-02-20",4,"VIR","LYa0IKzXwP4")];
 // Newest videos when this page was made. videos.json from the stats job replaces them.
