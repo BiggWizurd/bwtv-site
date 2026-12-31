@@ -254,14 +254,20 @@ const day = (d, o) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", {ti
 
 function showRaces(races) {
   const today = new Date().toLocaleDateString("en-CA", {timeZone:"America/Denver"});
-  const next = races.filter(r => r.d >= today).sort((a, b) => a.d < b.d ? -1 : 1).slice(0, 6);
+  // A race stays up until 3 hours after its stream starts (the MT time in h). With no time to read, it stays until midnight.
+  const cutoff = new Date(Date.now() - 3 * 36e5).toLocaleString("sv-SE", {timeZone:"America/Denver"}).slice(0, 16);
+  const start = r => {
+    const m = /(\d+)(?::(\d+))?\s*([AP])M\s*MT/i.exec(r.h || "");
+    return r.d + " " + (m ? String(m[1] % 12 + (/p/i.test(m[3]) ? 12 : 0)).padStart(2, "0") + ":" + (m[2] || "00") : "21:00");
+  };
+  const next = races.filter(r => start(r) > cutoff).sort((a, b) => a.d < b.d ? -1 : 1).slice(0, 6);
   $("next").hidden = !next.length;
   if (!next.length) { $("list").replaceChildren(el("li", {}, "The next season's schedule is on its way.")); return; }
   const r = next[0];
   $("next").replaceChildren(
-    r.d === today ? "Tonight" : "Next race: " + day(r.d, {weekday:"long", month:"long", day:"numeric"}),
+    r.d <= today ? "Tonight" : "Next race: " + day(r.d, {weekday:"long", month:"long", day:"numeric"}),
     el("b", {}, r.s + " at " + r.t), r.h, el("br"),
-    el("a", {className:"btn k", href: r.y ? watch(r.y) : "https://www.youtube.com/@BiggWizurdTV/streams"}, r.d === today ? "Watch live" : "Set a reminder"));
+    el("a", {className:"btn k", href: r.y ? watch(r.y) : "https://www.youtube.com/@BiggWizurdTV/streams"}, r.d <= today ? "Watch live" : "Set a reminder"));
   $("list").replaceChildren(...next.map(r => el("li", {},
     el("time", {dateTime:r.d}, day(r.d, {month:"short", day:"numeric"}), el("small", {}, day(r.d, {weekday:"long"}))),
     el("div", {}, el("b", {}, r.s + " at " + r.t), r.n, el("br"), r.h),
